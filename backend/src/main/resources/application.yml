@@ -1,0 +1,34 @@
+spring:
+  application:
+    name: trustsense-backend
+  data:
+    mongodb:
+      uri: mongodb://localhost:27017/trustsense
+      auto-index-creation: true
+  jackson:
+    serialization:
+      write-dates-as-timestamps: false
+
+server:
+  port: 8080
+  servlet:
+    context-path: /api
+
+# JWT
+jwt:
+  secret: TrustSenseSecretKeyForJWTTokenGenerationAndValidation2024
+  expiration-ms: 86400000
+
+# Trust score thresholds
+trustsense:
+  lock-threshold: 50
+  terminate-threshold: 30
+  face-weight: 40
+  typing-weight: 20
+  mouse-weight: 20
+  presence-weight: 20
+
+logging:
+  level:
+    com.trustsense: DEBUG
+    org.springframework.security: INFO
