@@ -52,7 +52,13 @@ export default function Settings() {
 
   return (
     <div className={styles.wrapper}>
+      <div className={styles.cyberGrid} />
+      <div className={styles.glowEffect} />
       <div className={styles.card}>
+        <div className={styles.titleAccent}>
+          <span className={styles.titleAccentLine} />
+          <span className={styles.titleAccentLabel}>Configuration</span>
+        </div>
         <h1 className={styles.title}>Settings</h1>
         <p className={styles.subtitle}>Manage your account and preferences</p>
         {loading ? (

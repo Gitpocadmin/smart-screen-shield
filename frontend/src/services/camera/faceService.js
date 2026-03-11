@@ -21,16 +21,19 @@ export function getFaceDescriptorFromCanvas(canvas) {
     .withFaceDescriptor();
 }
 
-export function getFaceDescriptorFromVideo(video) {
+export function getFaceDescriptorFromVideo(video, { fast = false } = {}) {
+  const opts = fast
+    ? new faceapi.TinyFaceDetectorOptions({ inputSize: 224, scoreThreshold: 0.35 })
+    : new faceapi.TinyFaceDetectorOptions();
   return faceapi
-    .detectSingleFace(video, new faceapi.TinyFaceDetectorOptions())
+    .detectSingleFace(video, opts)
     .withFaceLandmarks()
     .withFaceDescriptor();
 }
 
 const faceDetectorOptions = new faceapi.TinyFaceDetectorOptions({
-  inputSize: 416,
-  scoreThreshold: 0.4,
+  inputSize: 224,
+  scoreThreshold: 0.35,
 });
 
 export function detectAllFaces(video) {

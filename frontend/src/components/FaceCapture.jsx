@@ -3,6 +3,7 @@ import { useNavigate } from 'react-router-dom';
 import { useAuth } from '../services/authContext';
 import { useCamera } from '../services/camera/useCamera';
 import { loadModels, detectAllFaces, descriptorToArray } from '../services/camera/faceService';
+import { loadFaceMesh3D, detectFaceMesh3D, storeGeometry3D, isFaceMesh3DReady } from '../services/camera/faceMesh3D';
 import { api } from '../services/api';
 import styles from './FaceCapture.module.css';
 
@@ -25,9 +26,12 @@ export default function FaceCapture() {
   const { start: startCamera, stop: stopCamera, error: cameraError, ready: cameraReady } = useCamera(videoRef);
 
   function loadModelsWithRetry() {
-    setMessage('Loading face recognition…');
+    setMessage('Loading face recognition models…');
     setStatus('loading');
-    loadModels()
+    Promise.all([
+      loadModels(),
+      loadFaceMesh3D().catch(() => {}),
+    ])
       .then(() => {
         setModelsLoaded(true);
       })
@@ -96,6 +100,12 @@ export default function FaceCapture() {
         setMessage('Could not read face data. Try again.');
         return;
       }
+      if (isFaceMesh3DReady()) {
+        const meshResults = detectFaceMesh3D(video);
+        if (meshResults.length === 1 && meshResults[0].geometry) {
+          storeGeometry3D(meshResults[0].geometry);
+        }
+      }
       setMessage('Saving…');
       await api.registerFace(arr);
       setStatus('done');
@@ -110,6 +120,8 @@ export default function FaceCapture() {
 
   return (
     <div className={styles.wrapper}>
+      <div className={styles.cyberGrid} />
+      <div className={styles.glowEffect} />
       <div className={styles.card}>
         <div className={styles.badge}>Identity verification</div>
         <h1 className={styles.title}>Verify your identity</h1>

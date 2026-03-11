@@ -1,4 +1,4 @@
-# TrustSense – Adaptive Continuous Identity Verification System
+# SmartScreenShield – Adaptive Continuous Identity Verification System
 
 A full-stack prototype that continuously verifies the authenticated user using face recognition, typing behavior, mouse movement, and presence detection. It maintains a dynamic trust score and locks or terminates the session when the score drops below thresholds.
 
@@ -11,7 +11,7 @@ A full-stack prototype that continuously verifies the authenticated user using f
 ## Project Structure
 
 ```
-TrustSense/
+SmartScreenShield/
 ├── frontend/                 # React app
 │   ├── src/
 │   │   ├── components/       # Login, Dashboard
@@ -52,7 +52,7 @@ TrustSense/
 
 ### 1. MongoDB
 
-Start MongoDB (e.g. with default port 27017). Create database `trustsense` (or let the app use it automatically).
+Start MongoDB (e.g. with default port 27017). Create database `smartscreenshield` (or let the app use it automatically).
 
 ### 2. Backend
 
@@ -113,7 +113,7 @@ const MODEL_URL = '/models';
 - **application.yml**  
   - MongoDB: `spring.data.mongodb.uri`  
   - JWT: `jwt.secret`, `jwt.expiration-ms`  
-  - Thresholds: `trustsense.lock-threshold` (default 50), `trustsense.terminate-threshold` (default 30)
+  - Thresholds: `smartscreenshield.lock-threshold` (default 50), `smartscreenshield.terminate-threshold` (default 30)
 
 ## AI-based enhancements
 

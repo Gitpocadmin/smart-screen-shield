@@ -1,6 +1,6 @@
 spring:
   application:
-    name: trustsense-backend
+    name: smartscreenshield-backend
   data:
     mongodb:
       uri: mongodb://localhost:27017/trustsense
@@ -16,7 +16,7 @@ server:
 
 # JWT
 jwt:
-  secret: TrustSenseSecretKeyForJWTTokenGenerationAndValidation2024
+  secret: SmartScreenShieldSecretKeyForJWTTokenGenerationAndValidation2024
   expiration-ms: 86400000
 
 # Trust score thresholds

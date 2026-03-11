@@ -4,59 +4,100 @@
   align-items: center;
   justify-content: center;
   padding: 1.5rem;
-  background: linear-gradient(180deg, #eef2ff 0%, #f0f2f5 100%);
+  background: var(--bg-page);
+  position: relative;
+  overflow: hidden;
+}
+
+.cyberGrid {
+  position: fixed;
+  inset: 0;
+  background-image:
+    linear-gradient(to right, rgba(0, 13, 255, 0.04) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(0, 13, 255, 0.04) 1px, transparent 1px);
+  background-size: 40px 40px;
+  pointer-events: none;
+}
+
+.glowEffect {
+  position: fixed;
+  top: -10%;
+  right: -10%;
+  width: 50%;
+  height: 50%;
+  background: rgba(0, 13, 255, 0.08);
+  filter: blur(120px);
+  border-radius: 50%;
+  pointer-events: none;
 }
 
 .card {
+  position: relative;
+  z-index: 5;
   width: 100%;
-  max-width: 440px;
-  padding: 2rem;
+  max-width: 480px;
+  padding: 2.5rem;
   background: var(--bg-card);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
   border: 1px solid var(--border);
   border-radius: var(--radius-lg);
-  box-shadow: var(--shadow-md);
+  box-shadow: var(--shadow-glow);
 }
 
 .badge {
   display: inline-flex;
   align-items: center;
-  gap: 0.35rem;
-  margin-bottom: 0.75rem;
-  padding: 0.35rem 0.75rem;
-  background: var(--bg-card-alt);
-  border: 1px solid var(--border);
-  border-radius: 6px;
-  font-size: 0.75rem;
-  font-weight: 600;
-  color: var(--text-muted);
+  gap: 0.4rem;
+  margin-bottom: 1rem;
+  padding: 0.3rem 0.7rem;
+  background: var(--primary-subtle);
+  border: 1px solid rgba(0, 13, 255, 0.2);
+  border-radius: 9999px;
+  font-size: 0.65rem;
+  font-weight: 700;
+  color: var(--primary);
   text-transform: uppercase;
-  letter-spacing: 0.04em;
+  letter-spacing: 0.1em;
+}
+
+.badge::before {
+  content: '';
+  width: 5px;
+  height: 5px;
+  background: var(--primary);
+  border-radius: 50%;
+  animation: pulse 2s ease-in-out infinite;
+}
+
+@keyframes pulse {
+  50% { opacity: 0.5; }
 }
 
 .title {
   margin: 0 0 0.25rem;
-  font-size: 1.35rem;
-  font-weight: 700;
+  font-size: 1.5rem;
+  font-weight: 800;
   color: var(--text);
   letter-spacing: -0.02em;
 }
 
 .subtitle {
-  margin: 0 0 1.5rem;
-  font-size: 0.9rem;
+  margin: 0 0 1.75rem;
+  font-size: 0.875rem;
   color: var(--text-muted);
-  line-height: 1.45;
+  line-height: 1.5;
 }
 
 .videoWrap {
   position: relative;
   width: 100%;
   aspect-ratio: 4/3;
-  background: #111;
+  background: #0a0a14;
   border-radius: var(--radius);
   overflow: hidden;
   margin-bottom: 1rem;
-  border: 2px solid var(--border-strong);
+  border: 2px solid var(--border);
 }
 
 .video {
@@ -74,7 +115,7 @@
   display: flex;
   align-items: center;
   justify-content: center;
-  background: var(--bg-card-alt);
+  background: rgba(15, 16, 35, 0.8);
   color: var(--text-muted);
   font-size: 0.9rem;
   padding: 1rem;
@@ -85,12 +126,15 @@
   margin: 0 0 0.75rem;
   font-size: 0.875rem;
   color: var(--danger);
-  padding: 0.5rem 0;
+  padding: 0.5rem 0.75rem;
+  background: var(--danger-bg);
+  border: 1px solid rgba(248, 113, 113, 0.2);
+  border-radius: var(--radius);
 }
 
 .message {
   margin: 0 0 1rem;
-  font-size: 0.9rem;
+  font-size: 0.875rem;
   color: var(--text-secondary);
   text-align: center;
 }
@@ -98,22 +142,28 @@
 .button {
   display: block;
   width: 100%;
-  padding: 0.75rem 1.25rem;
+  padding: 0.85rem 1.25rem;
   background: var(--primary);
   border: none;
-  border-radius: var(--radius);
+  border-radius: 6px;
   color: #fff;
   font-size: 1rem;
-  font-weight: 600;
+  font-weight: 700;
   cursor: pointer;
+  box-shadow: 0 4px 12px rgba(0, 13, 255, 0.3);
+  transition: background 0.2s, transform 0.1s;
 }
 
 .button:hover:not(:disabled) {
   background: var(--primary-hover);
 }
 
+.button:active:not(:disabled) {
+  transform: scale(0.98);
+}
+
 .button:disabled {
-  opacity: 0.7;
+  opacity: 0.6;
   cursor: not-allowed;
 }
 
@@ -121,17 +171,19 @@
   display: block;
   width: 100%;
   margin-top: 0.5rem;
-  padding: 0.6rem 1rem;
-  background: var(--bg-card);
-  border: 1px solid var(--border-strong);
-  border-radius: var(--radius);
-  color: var(--text);
+  padding: 0.7rem 1rem;
+  background: transparent;
+  border: 1px solid var(--border);
+  border-radius: 6px;
+  color: var(--text-secondary);
   font-size: 0.9rem;
+  font-weight: 600;
   cursor: pointer;
+  transition: all 0.2s;
 }
 
 .buttonSecondary:hover {
-  background: var(--bg-card-alt);
   border-color: var(--primary);
   color: var(--primary);
+  background: var(--primary-subtle);
 }

@@ -127,6 +127,12 @@ public class TrustScoreService {
             }
         }
 
+        // Device in frame (phone, etc.) – client may use object detection
+        if (Boolean.TRUE.equals(payload.getDeviceDetected())) {
+            score -= 30;
+            if (alert == null) alert = "Phone or device detected in front of camera";
+        }
+
         // AI: Behavioral anomaly – stricter penalty when deviation is large
         if (baseline != null && baseline.getSampleCount() >= 5) {
             if (payload.getTypingSpeedWpm() != null && baseline.getAvgTypingSpeedWpm() > 0) {

@@ -15,6 +15,7 @@ public class VerificationPayload {
     private Boolean livenessDetected;      // blink or live face detected
     private Double faceQualityScore;        // 0-1, higher = better quality
     private Integer verificationIntervalMs; // client's current adaptive interval
+    private Boolean deviceDetected;        // phone or external device in front of camera (e.g. from object detection)
 
     public List<Double> getFaceDescriptor() { return faceDescriptor; }
     public void setFaceDescriptor(List<Double> faceDescriptor) { this.faceDescriptor = faceDescriptor; }
@@ -40,4 +41,6 @@ public class VerificationPayload {
     public void setFaceQualityScore(Double faceQualityScore) { this.faceQualityScore = faceQualityScore; }
     public Integer getVerificationIntervalMs() { return verificationIntervalMs; }
     public void setVerificationIntervalMs(Integer verificationIntervalMs) { this.verificationIntervalMs = verificationIntervalMs; }
+    public Boolean getDeviceDetected() { return deviceDetected; }
+    public void setDeviceDetected(Boolean deviceDetected) { this.deviceDetected = deviceDetected; }
 }

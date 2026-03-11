@@ -1,26 +1,33 @@
 :root {
-  --bg-page: #f0f2f5;
-  --bg-card: #ffffff;
-  --bg-card-alt: #f8f9fa;
-  --border: #e1e4e8;
-  --border-strong: #d0d7de;
-  --text: #1f2937;
-  --text-secondary: #4b5563;
-  --text-muted: #6b7280;
-  --primary: #1e40af;
-  --primary-hover: #1d4ed8;
-  --success: #059669;
-  --success-bg: #d1fae5;
-  --warning: #d97706;
-  --warning-bg: #fef3c7;
-  --danger: #dc2626;
-  --danger-bg: #fee2e2;
-  --shadow-sm: 0 1px 2px rgba(0, 0, 0, 0.05);
-  --shadow: 0 1px 3px rgba(0, 0, 0, 0.08);
-  --shadow-md: 0 4px 6px -1px rgba(0, 0, 0, 0.08), 0 2px 4px -2px rgba(0, 0, 0, 0.06);
+  --bg-page: #0f1023;
+  --bg-card: rgba(27, 27, 40, 0.4);
+  --bg-card-solid: #1b1b28;
+  --bg-card-alt: rgba(27, 27, 40, 0.6);
+  --bg-input: rgba(15, 16, 35, 0.6);
+  --border: #393b56;
+  --border-strong: #4a4d6a;
+  --text: #f1f5f9;
+  --text-secondary: #cbd5e1;
+  --text-muted: #94a3b8;
+  --text-dark: #64748b;
+  --primary: #000dff;
+  --primary-hover: rgba(0, 13, 255, 0.8);
+  --primary-glow: rgba(0, 13, 255, 0.2);
+  --primary-subtle: rgba(0, 13, 255, 0.1);
+  --accent-cyan: #00f2ff;
+  --success: #34d399;
+  --success-bg: rgba(52, 211, 153, 0.1);
+  --warning: #fbbf24;
+  --warning-bg: rgba(251, 191, 36, 0.1);
+  --danger: #f87171;
+  --danger-bg: rgba(248, 113, 113, 0.1);
+  --shadow-sm: 0 1px 2px rgba(0, 0, 0, 0.3);
+  --shadow: 0 1px 3px rgba(0, 0, 0, 0.4);
+  --shadow-md: 0 4px 6px -1px rgba(0, 0, 0, 0.4), 0 2px 4px -2px rgba(0, 0, 0, 0.3);
+  --shadow-glow: 0 0 20px rgba(0, 13, 255, 0.2);
   --radius: 8px;
   --radius-lg: 12px;
-  --font-sans: 'Segoe UI', system-ui, -apple-system, sans-serif;
+  --font-sans: 'Inter', system-ui, -apple-system, sans-serif;
 }
 
 * {
@@ -48,4 +55,16 @@ button {
 
 input {
   font-family: inherit;
+}
+
+::selection {
+  background: var(--primary);
+  color: white;
+}
+
+.cyber-grid-bg {
+  background-image:
+    linear-gradient(to right, rgba(0, 13, 255, 0.05) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(0, 13, 255, 0.05) 1px, transparent 1px);
+  background-size: 40px 40px;
 }

@@ -1,4 +1,4 @@
-# Run TrustSense backend (use from project root or any folder)
+# Run SmartScreenShield backend (use from project root or any folder)
 $backendDir = if ($PSScriptRoot) { $PSScriptRoot } else { Split-Path -Parent $MyInvocation.MyCommand.Path }
 $backendDir = Join-Path $backendDir "backend"
 if (-not (Test-Path (Join-Path $backendDir "pom.xml"))) {

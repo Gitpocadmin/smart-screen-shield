@@ -4,10 +4,10 @@ import { api } from './api';
 const AuthContext = createContext(null);
 
 export function AuthProvider({ children }) {
-  const [token, setToken] = useState(() => localStorage.getItem('trustsense_token'));
+  const [token, setToken] = useState(() => localStorage.getItem('smartscreenshield_token'));
   const [user, setUser] = useState(() => {
     try {
-      const u = localStorage.getItem('trustsense_user');
+      const u = localStorage.getItem('smartscreenshield_user');
       if (!u) return null;
       const parsed = JSON.parse(u);
       if (parsed && parsed.continuousVerificationEnabled === undefined) parsed.continuousVerificationEnabled = true;
@@ -24,8 +24,8 @@ export function AuthProvider({ children }) {
       sessionId: data.sessionId,
       continuousVerificationEnabled: data.continuousVerificationEnabled !== false,
     };
-    localStorage.setItem('trustsense_token', data.token);
-    localStorage.setItem('trustsense_user', JSON.stringify(userData));
+    localStorage.setItem('smartscreenshield_token', data.token);
+    localStorage.setItem('smartscreenshield_user', JSON.stringify(userData));
     setToken(data.token);
     setUser(userData);
     return data;
@@ -35,14 +35,14 @@ export function AuthProvider({ children }) {
     setUser((prev) => {
       if (!prev) return prev;
       const next = { ...prev, [key]: value };
-      localStorage.setItem('trustsense_user', JSON.stringify(next));
+      localStorage.setItem('smartscreenshield_user', JSON.stringify(next));
       return next;
     });
   }, []);
 
   const logout = useCallback(() => {
-    localStorage.removeItem('trustsense_token');
-    localStorage.removeItem('trustsense_user');
+    localStorage.removeItem('smartscreenshield_token');
+    localStorage.removeItem('smartscreenshield_user');
     setToken(null);
     setUser(null);
   }, []);
