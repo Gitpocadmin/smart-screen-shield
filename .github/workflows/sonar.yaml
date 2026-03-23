@@ -1,0 +1,50 @@
+name: SonarQube Analysis of CodeTitans
+
+on:
+  workflow_dispatch:
+    inputs:
+      branch:
+        description: 'Branch to analyze'
+        required: true
+        default: 'dev'
+
+jobs:
+  sonar:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout code
+        uses: actions/checkout@v3
+        with:
+          ref: ${{ github.event.inputs.branch }}
+
+      - name: Set up Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: '18'
+      - name: Install dependencies
+        run: |
+          cd frontend
+          npm install
+      - name: Set up JDK
+        uses: actions/setup-java@v4
+        with:
+          distribution: 'temurin'
+          java-version: '25'    
+      - name: Build backend
+        run: |
+          cd backend
+          mvn clean compile
+        
+      - name: Run SonarQube Scanner
+        uses: SonarSource/sonarqube-scan-action@v2
+        env:
+          SONAR_TOKEN: ${{ secrets.SONAR_TOKEN }}
+        with:
+          args: >
+            -Dsonar.projectKey=Sonar-CodeTitans
+            -Dsonar.projectName="Sonar-CodeTitans"
+            -Dsonar.sources=.
+            -Dsonar.host.url=https://sonarqube.youngsoft.in
+            -Dsonar.sourceEncoding=UTF-8
+            -Dsonar.java.binaries=backend/target/classes
